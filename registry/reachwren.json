@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.norynta/reachwren",
+  "title": "Reachwren",
+  "description": "Where to post a product, who is asking for one, and which source brings paid orders.",
+  "version": "1.0.0",
+  "websiteUrl": "https://reachwren.norynta.com/agents",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://reachwren.norynta.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. 'Bearer KEY' from https://reachwren.norynta.com/app. list_places and find_people_asking work without it.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
