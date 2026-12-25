@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.norynta/datawren",
+  "title": "Datawren",
+  "description": "New building permits in Austin, Los Angeles and Seattle, and whether MCP servers answer.",
+  "version": "1.0.0",
+  "websiteUrl": "https://datawren.norynta.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://datawren.norynta.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your free key from datawren.norynta.com/app",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
