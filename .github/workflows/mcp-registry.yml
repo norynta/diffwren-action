@@ -5,7 +5,7 @@ on:
     inputs:
       server:
         type: choice
-        options: [diffwren, notewren, datawren]
+        options: [diffwren, notewren, datawren, reachwren]
 permissions:
   contents: read
   id-token: write
