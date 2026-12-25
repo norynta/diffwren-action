@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.norynta/diffwren",
+  "title": "Diffwren",
+  "description": "Check a git diff or public pull request for leaked keys, risky migrations and skipped tests.",
+  "version": "1.0.0",
+  "websiteUrl": "https://diffwren.norynta.com",
+  "repository": { "url": "https://github.com/norynta/diffwren-action", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://diffwren.norynta.com/mcp" }]
+}

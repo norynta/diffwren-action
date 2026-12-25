@@ -1,0 +1,31 @@
+name: Diffwren
+description: One short pull request comment about leaked keys, risky Postgres migrations, skipped tests and other mistakes in the added lines.
+author: Norynta, Inc.
+branding:
+  icon: check-square
+  color: green
+inputs:
+  github-token:
+    description: Token used to write the comment. Needs the pull-requests write permission.
+    default: ${{ github.token }}
+  max-findings:
+    description: The most problems to list, from 1 to 20
+    default: "5"
+  fail-on:
+    description: Set to critical to fail the check when a critical problem is found
+    default: none
+  diffwren-token:
+    description: Optional. Sends scores, file names and rule names (never code) to your Diffwren dashboard.
+    default: ""
+  ai-provider:
+    description: "Optional AI check with your own key: openai, anthropic or gemini"
+    default: ""
+  ai-key:
+    description: The key for that AI company. The diff goes from the runner straight to it.
+    default: ""
+  ai-model:
+    description: Optional model name
+    default: ""
+runs:
+  using: node24
+  main: index.mjs

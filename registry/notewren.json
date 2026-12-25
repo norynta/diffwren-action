@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.norynta/notewren",
+  "title": "Notewren",
+  "description": "Search your meeting notes, list action items and add notes from a coding assistant.",
+  "version": "1.0.0",
+  "websiteUrl": "https://notewren.norynta.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://notewren.norynta.com/mcp",
+      "headers": [
+        { "name": "Authorization", "description": "Bearer followed by the MCP token from your Notewren workspace", "isRequired": true, "isSecret": true }
+      ]
+    }
+  ]
+}

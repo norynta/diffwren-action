@@ -1,0 +1,29 @@
+name: Publish to the MCP registry
+# Signs in with GitHub OIDC, so no secret is stored. A version can be published once: bump "version" to publish a change.
+on:
+  workflow_dispatch:
+    inputs:
+      server:
+        type: choice
+        options: [diffwren, notewren]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      FILE: registry/${{ inputs.server }}.json
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSLo p.tgz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.42/mcp-publisher_linux_amd64.tar.gz
+          echo "f4d61a0bff64fb829bb9be5baaa09e9d1fa3f63ada3f25d2017ce3a4109ba694  p.tgz" | sha256sum -c
+          tar xzf p.tgz mcp-publisher
+      - run: ./mcp-publisher validate "$FILE"
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish "$FILE"
